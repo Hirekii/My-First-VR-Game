@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using TMPro;
 
 public class TargetManager : MonoBehaviour
@@ -264,5 +266,17 @@ public class TargetManager : MonoBehaviour
     {
         if (hintText != null)
             hintText.text = text;
+    }
+
+    public void PlaceFlagFromSelect(SelectEnterEventArgs args)
+    {
+        if (IsRoundFinished) return;
+
+        if (args.interactorObject is XRRayInteractor rayInteractor &&
+            rayInteractor.TryGetCurrent3DRaycastHit(out RaycastHit hit))
+        {
+            Vector3 groundedPos = SnapToGround(hit.point);
+            PlaceFlag(groundedPos);
+        }
     }
 }
